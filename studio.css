@@ -1,0 +1,204 @@
+/* Hallmark: 2.0.0 | genre: modern-minimal | scope: app | redesign: full | built: custom */
+/* critique: Treat the home page as a book catalogue and lessons as a reading desk. */
+@font-face {
+  font-family: Rubik;
+  src: url("assets/fonts/Rubik.woff2") format("woff2"), url("assets/fonts/Rubik.ttf") format("truetype");
+  font-weight: 300 900;
+  font-display: swap;
+}
+:root {
+  --studio-face: Rubik, Arial, sans-serif;
+  --studio-white: #fff;
+  --studio-ink: #23221f;
+  --studio-muted: #56534e;
+  --studio-line: #e3e1dc;
+  --studio-soft: #f7f6f3;
+  --studio-accent: #764721;
+  --studio-tint: #f4ede0;
+  --studio-field: #817a70;
+  --studio-shadow: #24211a22;
+  --studio-dark: #191817;
+  --studio-dark-panel: #23211e;
+  --studio-dark-soft: #2b2823;
+  --studio-dark-text: #f5f2eb;
+  --studio-dark-muted: #cbc3b8;
+  --studio-dark-line: #51493f;
+  --studio-dark-accent: #efbe8c;
+  --studio-dark-field: #9c9184;
+  --bg: var(--studio-white);
+  --panel: var(--studio-white);
+  --ink: var(--studio-ink);
+  --muted: var(--studio-muted);
+  --line: var(--studio-line);
+  --green: var(--studio-accent);
+  --mint: var(--studio-tint);
+  --lav: var(--studio-soft);
+  --wine: var(--studio-accent);
+  --control: var(--studio-ink);
+  --control-hover: var(--studio-accent);
+  --control-ink: var(--studio-white);
+  --focus: var(--studio-accent);
+  --field-edge: var(--studio-field);
+}
+body.dark {
+  --bg: var(--studio-dark); --panel: var(--studio-dark-panel); --ink: var(--studio-dark-text);
+  --muted: var(--studio-dark-muted); --line: var(--studio-dark-line); --green: var(--studio-dark-accent);
+  --mint: var(--studio-dark-soft); --lav: var(--studio-dark-soft); --wine: var(--studio-dark-accent);
+  --control: var(--studio-dark-text); --control-ink: var(--studio-dark);
+  --control-hover: var(--studio-dark-accent); --focus: var(--studio-dark-accent); --field-edge: var(--studio-dark-field);
+}
+body {font-family: var(--studio-face); font-weight: 400; line-height: 1.65}
+h1,h2,h3 {font-weight: 640; letter-spacing: -.025em}
+.layout {margin-left: 0}
+main {max-width: 1264px; padding: 32px 32px 64px; min-height: calc(100dvh - 74px)}
+.site-header {position: relative; z-index: 20; height: auto; margin: 0; padding: 0; background: var(--bg); border-bottom: 1px solid var(--line); display: block}
+.header-layout {position: relative; max-width: 1264px; min-height: 72px; padding: 0 32px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px}
+.header-layout .brand {margin: 0; padding: 0; gap: 8px; flex-shrink: 0; color: var(--ink); font-size: 15px; font-weight: 610; white-space: nowrap}
+.header-layout .brand-mark {width: 34px; height: 36px; border-radius: 6px; background: var(--control); color: var(--control-ink); line-height: 1.25}
+.header-layout .sidebar {position: static; transform: none; visibility: visible; display: block; width: auto; inset: auto; border: 0; padding: 0; background: transparent; box-shadow: none; overflow: visible}
+.header-layout nav {display: flex; align-items: center; flex-wrap: wrap; gap: 4px}
+.header-layout nav a {min-height: 44px; padding: 8px; font-size: 13px; font-weight: 470; white-space: nowrap}
+.header-layout nav a.active {color: var(--ink); background: var(--lav); font-weight: 570}
+.header-actions {display: flex; gap: 8px}
+.header-actions .icon-button {width: 44px; height: 44px}
+.topbar #themeToggle {margin: 0}
+.header-actions .menu-button {display: none}
+.primary,.secondary,.pill,input,textarea,select {border-radius: 8px}
+.primary,.secondary {font-weight: 570; min-height: 44px}
+button,input,textarea,select {font-family: inherit}
+.ar,[lang="ar"] {font-family: var(--face-25); font-variant-numeric: tabular-nums}
+.text-link {font-weight: 550; color: var(--green)}
+:where(button,a,summary):not(:disabled):active {transform: translateY(1px)}
+.desk-intro {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center; gap: 32px; margin-bottom: 32px; padding: 32px 32px 32px 40px;
+  min-height: 340px; border: 1px solid var(--line); border-radius: 12px; background: var(--lav);
+}
+.desk-intro h1 {font-size: clamp(42px,5vw,71px); line-height: 1.02; letter-spacing: -.055em; margin: 0 0 12px}
+.desk-subtitle {font-size: clamp(18px,2vw,24px); line-height: 1.2; margin: 0 0 20px; letter-spacing: -.025em; font-weight: 440}
+.desk-description {margin: 0 0 20px; color: var(--muted); font-size: 15px}
+.desk-action {display: flex; align-items: center; flex-wrap: wrap; gap: 12px}
+.desk-action span {color: var(--muted); font-size: 13px}
+.desk-illustration {display: grid; place-items: center; margin: 0; min-width: 0}
+.desk-illustration img {display: block; width: min(100%,440px); max-height: 285px; object-fit: contain; height: auto}
+.dark .desk-illustration img {opacity: .82}
+.study-resume {display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); align-items: end; gap: 24px; padding-bottom: 32px; margin-bottom: 28px; border-bottom: 1px solid var(--line)}
+.home-lookup {position: relative; z-index: 4}
+.home-lookup label {display: block; margin-bottom: 8px; font-size: 14px; font-weight: 570}
+.lookup-controls {display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px}
+.lookup-controls input {width: 100%; min-width: 0; font-size: 16px; padding: 12px; background: var(--panel)}
+.lookup-controls .primary {padding: 8px 16px}
+.lookup-popup {position: absolute; inset: 100% 0 auto; margin-top: 8px; z-index: 12; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 4px; max-height: 310px; overflow: auto}
+.lookup-popup[hidden],.lookup-status[hidden] {display: none}
+.lookup-option {display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.8fr); gap: 8px; padding: 8px 12px; min-height: 48px; align-items: center; cursor: pointer; border-radius: 6px}
+.lookup-option span {overflow-wrap: anywhere; font-size: 14px}
+.lookup-option bdi {font-size: 23px; line-height: 1.6; text-align: right; overflow-wrap: anywhere}
+.lookup-option:hover,.lookup-option[aria-selected="true"] {background: var(--mint); color: var(--green)}
+.lookup-status {font-size: 13px; color: var(--muted); padding: 8px 12px; margin: 0}
+.quick-tools {display: flex; flex-wrap: wrap; gap: 8px; justify-content: end}
+.quick-tools a {padding: 12px; min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; font-weight: 550}
+.quick-tools a:hover {background: var(--lav)}
+.route-heading {margin: 0 0 12px; align-items: baseline}
+.route-heading h2 {font-size: 28px}
+.chapter-shelf {grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 32px}
+.chapter-shelf .chapter-road-link, .chapter-index .chapter-road-link {
+  display: grid; grid-template-columns: auto minmax(0,1fr) minmax(52px,auto); align-content: center;
+  align-items: center; gap: 12px; min-height: 92px; background: var(--panel); border: 0; border-top: 1px solid var(--line); border-radius: 0;
+  overflow: visible; padding: 12px 12px; transition: background-color .15s ease-out;
+}
+.chapter-shelf .chapter-road-link:hover,.chapter-index .chapter-road-link:hover {background: var(--lav)}
+.chapter-shelf .chapter-road-link[aria-current="true"],.chapter-index .chapter-road-link[aria-current="true"] {background: var(--mint)}
+.chapter-shelf .chapter-marker,.chapter-index .chapter-marker {position: static; padding: 0; width: 36px; height: 36px; border-radius: 6px; background: transparent; color: var(--green); font-size: 15px; font-weight: 550; align-self: start}
+.chapter-shelf .road-title,.chapter-index .road-title {padding: 0}
+.road-title strong {font-weight: 570; font-size: 16px}
+.road-title small {font-size: 13px; line-height: 1.45; color: var(--muted)}
+.chapter-complete {display: inline-block; font-size: 12px; color: var(--green); margin-top: 4px}
+.chapter-shelf .road-ar,.chapter-index .road-ar {display: block; grid-row: auto; min-height: 0; padding: 0; background: transparent; color: var(--ink); font-size: 23px; text-align: right}
+.chapter-index {border: 0; border-radius: 0; overflow: visible}
+.chapter-index li + li {border: 0}
+.book-index-heading {display: block; margin: 0 0 24px}
+.course-resume {background: var(--lav); border: 1px solid var(--line); border-radius: 8px}
+.academy-chapter,.dark .academy-chapter {margin-top: 12px; padding: 24px; background: var(--lav); border: 1px solid var(--line); color: var(--ink)}
+.academy-chapter-ar {font-size: calc(2.5rem * var(--study-scale))}
+.rule-tile,.rule-tile:nth-child(2),.rule-tile:nth-child(3) {background: var(--panel)}
+.learning-tabs {display: flex; flex-wrap: wrap}
+.learning-tabs .pill {min-height: 44px; display: inline-flex; align-items: center; font-weight: 500}
+.reader-toolbar,.reader-ru {background: var(--lav)}
+.reader-toolbar {direction: ltr}
+.reader-ar {font-family: var(--face-25); font-weight: 550; line-height: 2.05; unicode-bidi: isolate; overflow-wrap: anywhere}
+.reader-unit {position: relative; cursor: help; border-radius: 4px; box-decoration-break: clone; transition: background-color .15s,color .15s}
+.reader-unit > .reader-word {background: transparent; color: inherit; outline: none}
+.reader-unit:hover,.reader-unit.focused-word,.reader-unit:focus-visible {background: var(--mint); color: var(--green)}
+.reader-unit:focus-visible {outline: 2px solid var(--focus); outline-offset: 3px}
+.reader-phrase:hover,.reader-phrase.focused-word {text-decoration: none}
+.line-translation {font-size: 12px; min-height: 40px}
+.word-tooltip {border-color: var(--field-edge); box-shadow: none}
+.lesson-resource {background: var(--lav)}
+.lesson-vocab {padding: 0 20px 20px}
+.lesson-vocab-group {margin-top: 24px; min-width: 0}
+.lesson-vocab-group h3 {margin: 0 0 8px; font-size: 18px}
+.lesson-vocab-scroll,.study-dictionary-wrap {overflow-x: auto; border: 1px solid var(--line); border-radius: 8px}
+.lesson-vocab-table,.study-dictionary {width: 100%; border-collapse: collapse; min-width: 300px}
+.lesson-vocab-table.verb-table,.study-dictionary {min-width: 640px}
+.lesson-vocab-table th,.study-dictionary th {text-align: left; background: var(--lav); color: var(--muted); font-size: 13px; font-weight: 550; white-space: nowrap}
+.lesson-vocab-table th,.lesson-vocab-table td,.study-dictionary th,.study-dictionary td {padding: 8px 12px; border-bottom: 1px solid var(--line)}
+.lesson-vocab-table tbody tr:last-child td,.study-dictionary tbody tr:last-child td {border-bottom: 0}
+.lesson-vocab-table tbody tr:hover,.study-dictionary tbody tr:hover {background: var(--lav)}
+.lesson-vocab-table td bdi,.lesson-vocab-table .word-open,.study-dictionary td bdi,.study-dictionary .word-open {font-size: calc(1.48rem * var(--study-scale)); white-space: normal; color: var(--ink)}
+.lesson-vocab-table .word-open,.study-dictionary .word-open {min-height: 42px}
+.study-dictionary .study-dictionary-forms {min-width: 200px}
+.dictionary-forms {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px 12px; margin: 0}
+.dictionary-forms div {min-width: 0}
+.dictionary-forms dt {font-size: 11px;color: var(--muted)}
+.dictionary-forms dd {margin: 0; overflow-wrap: anywhere}
+.lesson-vocab-meaning {font-size: calc(.89rem * var(--study-scale)); min-width: 104px}
+.dialogue-expressions {margin-top: 20px}
+.dialogue-expressions summary {color: var(--green); cursor: pointer; font-weight: 550}
+.dialogue-expressions p {font-size: calc(1.4rem * var(--study-scale)); margin: 8px 0}
+.mode-grid .mode-card:nth-child(1),.mode-grid .mode-card:nth-child(2) {background: var(--lav); color: var(--ink)}
+.primary,.secondary,.header-layout nav a,.quick-tools a {transition: background-color .15s,color .15s,transform .15s}
+.lookup-popup:not([hidden]),.word-tooltip:not([hidden]),.reader-ru:not([hidden]),.rule-panel,.lesson-group[open] .phase-road {animation: study-reveal .15s ease-out both}
+@keyframes study-reveal {from {opacity: .64; transform: translateY(3px)} to {opacity: 1; transform: translateY(0)}}
+@media (max-width: 1030px) {
+  .study-resume {grid-template-columns: minmax(0,1fr)}
+  .quick-tools {justify-content: start}
+}
+@media (max-width: 680px) {
+  .header-layout {padding: 0 16px; min-height: 60px}
+  .header-layout .sidebar.open {right: 16px; width: min(288px,calc(100% - 32px))}
+  main {padding: 16px 16px 48px}
+  .desk-intro {grid-template-columns: minmax(0,1fr); gap: 8px; min-height: auto; padding: 24px 16px 8px; margin-bottom: 24px}
+  .desk-intro h1 {font-size: clamp(34px,10vw,50px)}
+  .desk-illustration img {max-height: 126px}
+  .study-resume {gap: 12px; margin-bottom: 20px; padding-bottom: 20px}
+  .chapter-shelf {grid-template-columns: minmax(0,1fr)}
+  .chapter-shelf .chapter-road-link,.chapter-index .chapter-road-link {min-height: 80px; gap: 8px}
+  .chapter-shelf .road-ar,.chapter-index .road-ar {font-size: 19px}
+  .chapter-shelf .chapter-marker,.chapter-index .chapter-marker {width: 28px}
+  .road-title strong {font-size: 14px}
+  .academy-chapter,.dark .academy-chapter {padding: 16px}
+  .lesson-vocab {padding-inline: 12px}
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after {animation: none !important; transition: none !important; scroll-behavior: auto !important}
+}
+
+.route-heading > .text-link {white-space: nowrap}
+.harakat-control input,.scale-control input,.filter-toggles input,.done-label input {accent-color: var(--control)}
+
+.chapter-shelf .road-title small,.chapter-index .road-title small {font-size: 13px}
+/* Course selection shares the existing reading surface. */
+.header-actions .course-choice{display:block;min-width:0}
+.course-choice select{width:218px;max-width:100%;min-height:42px;padding:8px 26px 8px 12px;border:1px solid var(--line,#e6e3de);border-radius:11px;background:var(--surface,#fff);color:var(--ink,#191919);font:500 12px Rubik,sans-serif;cursor:pointer}
+.checkpoint-callout{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:30px;padding:26px 0;border-top:1px solid var(--line,#e6e3de)}
+.checkpoint-callout h2{font-size:20px;margin:0 0 7px}.checkpoint-callout p{margin:0;color:var(--muted,#6a6a6a);font-size:14px}.checkpoint-callout .secondary{flex-shrink:0}
+.rule-extra{border-top:1px solid var(--line,#e6e3de);margin-top:24px;padding-top:20px}.rule-extra summary{font-weight:600;cursor:pointer;padding:7px 0}.rule-extra p{line-height:1.75;font-weight:400}
+.checkpoint-intro{margin-bottom:22px}.checkpoint-review details{padding:16px 0}.checkpoint-review summary{cursor:pointer;line-height:1.7}.checkpoint-review .ar{margin:18px 0}.checkpoint-review>.secondary{margin-top:20px}
+.native-table .ar,.definition.ar,.word-pairs .ar{direction:rtl;unicode-bidi:isolate}
+.question-prompt:has(+.question-context){line-height:1.8}
+body.dark .course-choice select{background:#24221f;color:#f5f2eb}
+@media(max-width:600px){.course-choice select{width:181px;font-size:11px;padding-left:9px}.site-header .header-layout{gap:8px}.site-header .brand{gap:5px}.site-header .brand>span:last-child{font-size:0}.site-header .brand-mark{font-size:27px}.site-header .header-actions{gap:7px;margin-left:auto}.checkpoint-callout{align-items:flex-start;flex-direction:column;padding:22px 0}.checkpoint-callout h2{font-size:18px}.checkpoint-callout .secondary{width:100%}.checkpoint-review summary{font-size:15px}}
+.question-prompt.ar{direction:rtl;unicode-bidi:isolate;text-align:right;font-family:"Noto Naskh Arabic",serif;font-weight:600;line-height:1.9}
+.checkpoint-review summary{direction:rtl;unicode-bidi:isolate;text-align:right;font-family:"Noto Naskh Arabic",serif}
+.course-choice>span{display:block;font-size:10px;font-weight:400;color:var(--studio-muted);margin:0 0 3px}
+.question-prompt.ar{font-size:clamp(23px,2vw,30px)}

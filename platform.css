@@ -1,0 +1,89 @@
+/* White reading workspace, persistent navigation, and a compact course catalogue. */
+:root {--header-height:130px;--studio-soft:#f7f7f5;--studio-line:#e4e4df;--studio-tint:#f3f0e9}
+.exercise-auto-list {display:grid;gap:24px}
+.exercise-auto {padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.exercise-auto-heading {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.exercise-auto-heading h3 {margin:0;font-size:15px;font-weight:500}
+.exercise-status {font-size:12px;color:var(--muted)}
+.exercise-task {white-space:pre-line;font-size:17px;line-height:1.9}
+.prompt-copy {display:block}
+.prompt-ar {display:block;text-align:right;font-size:30px;font-weight:500;line-height:1.9;margin-top:8px}
+.prompt-copy .ar {font-size:1.25em}
+.exercise-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.exercise-options button,.sentence-bank button,.sentence-answer button {min-height:52px;padding:8px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.exercise-options button.ar,.sentence-bank button,.sentence-answer button {font-size:28px;line-height:1.7;font-family:var(--face-25)}
+.exercise-options button.selected {background:var(--lav);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sentence-answer,.sentence-bank {display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;align-items:center}
+.sentence-answer {min-height:90px;padding:14px;border:1px dashed var(--field-edge);border-radius:8px}
+.sentence-answer button {background:var(--lav)}
+.sentence-bank button:disabled {opacity:1;background:var(--lav);color:var(--muted);cursor:default}
+.exercise-feedback {padding:16px 0 0;margin-top:16px;border-top:1px solid var(--line);line-height:1.8;font-size:14px}
+.exercise-feedback.is-wrong {border-top-color:#bd6d50}
+.exercise-feedback.is-correct {border-top-color:var(--ink)}
+.exercise-feedback .ar {font-size:25px}
+.original-exercises {margin-top:32px;padding:20px 0;border-top:1px solid var(--line)}
+.original-exercises summary {cursor:pointer;font-size:15px;font-weight:500;padding-block:12px}
+.exercise-item {display:grid;gap:12px;margin:16px 0}
+@media(max-width:520px){.exercise-auto{padding:16px}.exercise-options{grid-template-columns:1fr}.exercise-options button.ar{font-size:26px}}
+html {scroll-padding-top:calc(var(--header-height) + 20px)}
+.site-header {position:sticky;top:0;z-index:40;background:var(--panel);box-shadow:0 1px 0 var(--line)}
+main {padding-top:40px}
+.desk-intro {padding:8px 0 36px;margin-bottom:32px;min-height:280px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--panel);grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:40px}
+.desk-intro h1 {font-size:clamp(38px,4.2vw,58px);letter-spacing:-.05em;line-height:1.12;margin-bottom:12px;font-weight:600}
+.desk-subtitle {font-size:18px;font-weight:400;color:var(--muted);margin-bottom:20px}
+.desk-description {font-size:14px;max-width:450px;line-height:1.7}
+.desk-illustration img {max-height:230px}
+.study-resume {display:block;padding:0 0 32px;margin-bottom:32px;border-bottom:1px solid var(--line)}
+.home-lookup {max-width:800px}
+.home-lookup label {font-size:15px;margin-bottom:12px}
+.lookup-controls input {border-color:var(--line);min-height:52px;padding-inline:16px}
+.lookup-controls input:focus {border-color:var(--field-edge)}
+.lookup-controls .primary {min-width:100px}
+.route-heading {margin-bottom:16px}
+.route-heading h2 {font-size:25px;font-weight:550}
+.chapter-shelf {gap:0 40px}
+.chapter-shelf .chapter-road-link {min-height:106px;padding:20px 8px;grid-template-columns:32px minmax(0,1fr) auto;gap:12px}
+.chapter-shelf .chapter-marker {font-size:16px;font-weight:450;color:var(--muted)}
+.chapter-shelf .road-title strong {font-size:17px;font-weight:550}
+.chapter-shelf .road-title small {font-size:12px;line-height:1.7;margin-top:6px;max-width:350px}
+.chapter-shelf .road-ar {font-size:24px;max-width:170px}
+.chapter-shelf .chapter-road-link[aria-current="true"] {background:var(--lav)}
+.learning-tabs {gap:8px;margin:24px 0;border-bottom:1px solid var(--line);padding-bottom:0}
+.learning-tabs .pill {border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);padding:12px 16px;font-size:13px;font-weight:450;min-height:48px;margin-bottom:-1px}
+.learning-tabs .pill.active {border-bottom-color:var(--ink);background:transparent;color:var(--ink);font-weight:550}
+.learning-tabs .pill:hover {color:var(--ink);background:var(--lav)}
+.reading-pane {border-radius:10px}
+.reading-aside {min-width:0;grid-template-columns:minmax(0,1fr);top:calc(var(--header-height) + 20px)}
+.reading-aside h2 {font-size:18px;line-height:1.45;letter-spacing:0}
+.word-tooltip {pointer-events:auto;overflow:auto;overscroll-behavior:contain}
+.embedded-rule-title {font-size:24px;padding:24px 28px 0;margin:0 0 16px;line-height:1.45}
+.grammar-example.mixed-example {font-family:var(--font-ui, Rubik, sans-serif);font-size:18px;text-align:start;font-weight:450}
+.grammar-example.mixed-example .ar {font-size:30px}
+.reading-pane .rule-panel {border:0;margin:0;border-radius:0;padding-top:0}
+.reader-toolbar {border-radius:8px 8px 0 0}
+.reader-unit {scroll-margin-top:calc(var(--header-height) + 20px)}
+.practice-card,.question-panel {scroll-margin-top:calc(var(--header-height) + 24px)}
+.study-footer {flex-wrap:wrap}
+.source-availability {font-size:13px;line-height:1.75;color:var(--muted);padding:16px 20px;border:1px solid var(--line);border-radius:8px;margin-bottom:24px}
+.source-availability p:last-child {margin:0}
+@media(max-width:900px) {.chapter-shelf .road-ar{max-width:120px;font-size:21px}.desk-intro{gap:20px;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr)}}
+@media(max-width:1180px) {.reading-layout{grid-template-columns:minmax(0,1fr)}.reading-aside{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px) {
+  .reading-aside {grid-template-columns:minmax(0,1fr)}
+  main {padding-top:24px}
+  .desk-intro {grid-template-columns:minmax(0,1fr);padding:0 0 24px;gap:16px;min-height:0;margin-bottom:24px}
+  .desk-intro h1 {font-size:38px}
+  .desk-illustration {display:none}
+  .desk-subtitle {font-size:16px;margin-bottom:16px}
+  .desk-description {margin-bottom:20px}
+  .desk-action {align-items:flex-start;flex-direction:column;gap:8px}
+  .study-resume {padding-bottom:24px;margin-bottom:24px}
+  .lookup-controls .primary {min-width:76px}
+  .chapter-shelf .chapter-road-link {padding:16px 4px;min-height:100px;grid-template-columns:24px minmax(0,1fr);gap:8px}
+  .chapter-shelf .road-title strong {font-size:16px}
+  .chapter-shelf .road-ar {grid-column:2;max-width:none;justify-self:start;font-size:22px}
+  .learning-tabs {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:20px}
+  .learning-tabs .pill {padding:10px 4px;font-size:11px;text-align:center;justify-content:center;min-width:0}
+  .embedded-rule-title {font-size:21px;padding-inline:20px}
+}
+

@@ -1,0 +1,127 @@
+/* Hallmark: 2.0.0 | genre: modern-minimal | scope: component | redesign: focused | built: custom */
+/* critique: Lead with the term and its meaning, then let the learner save it in one step. */
+:root {
+  --paper: #f5f2eb;
+  --sheet: #fdfcf8;
+  --paper-rule: #ddd9ce;
+  --paper-soft: #f0eee7;
+  --paper-toolbar: #f6f4ee;
+  --card-tint: #e9eef8;
+  --card-surface: #f3f5fa;
+  --card-shadow: rgb(26 33 51 / .2);
+  --card-backdrop: rgb(20 26 39 / .47);
+  --motion-short: 180ms;
+  --motion-ease: cubic-bezier(.2,.65,.3,1);
+}
+body:not(.dark) {
+  --bg: var(--paper);
+  --panel: var(--sheet);
+  --line: var(--paper-rule);
+  --lav: var(--paper-soft);
+}
+body.dark {
+  --paper-toolbar: var(--lav);
+  --card-tint: var(--mint);
+  --card-surface: var(--lav);
+}
+body .topbar.site-header {background:var(--panel)}
+body .reader-toolbar {background:var(--paper-toolbar)}
+main#content:has(.interactive-reader) .reading-pane {box-shadow:0 1px 2px var(--popup-shadow)}
+.reader-ar .reader-unit {cursor:pointer}
+body .reader-unit[aria-haspopup="dialog"]:is(:hover,.focused-word) {color:var(--green);background:var(--mint)}
+body .word-tooltip {pointer-events:auto;max-width:min(330px,calc(100% - 24px));border:1px solid var(--line);
+  background:var(--panel);box-shadow:0 6px 26px var(--popup-shadow);padding:8px 12px;border-radius:10px}
+.word-tooltip .tooltip-label {color:var(--muted);font-size:12px;font-weight:470}
+.word-tooltip p {color:var(--ink);font-size:15px;font-weight:550;line-height:1.55;overflow-wrap:anywhere}
+.tooltip-hint {display:block;font-size:12px;color:var(--green);margin-top:4px}
+.word-tooltip.touch-tip:not([hidden]) {display:block;padding:9px 14px;max-width:min(270px,calc(100vw - 24px))}
+.touch-tip .tooltip-label {display:none}
+.phrase-parts {list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.phrase-parts .phrase-word {
+  width:100%;min-height:50px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) 18px;
+  align-items:center;gap:12px;padding:5px 12px;border:1px solid var(--line);border-radius:11px;
+  color:var(--ink);background:var(--sheet);text-align:left;
+}
+.phrase-word:hover,.phrase-word:focus-visible {border-color:var(--green);background:var(--mint);color:var(--ink)}
+.phrase-word .ar {font-size:calc(23px * var(--study-scale,1));line-height:1.72;overflow-wrap:anywhere;text-align:right}
+.phrase-word span {font-size:calc(14px * var(--study-scale,1));line-height:1.45;overflow-wrap:anywhere}
+.phrase-word .icon {width:17px;height:17px;color:var(--green)}
+.word-card-parent {display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;
+  border-bottom:1px solid var(--line);padding:11px 68px 11px 24px;color:var(--muted)}
+.word-card-parent .text-link {border:0;background:transparent;padding:0;min-height:44px;font-weight:550}
+.word-card-parent .ar {font-size:calc(19px * var(--study-scale,1));line-height:1.7;overflow-wrap:anywhere}
+@media (max-width:520px) {
+  .phrase-parts .phrase-word {grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) 15px;gap:8px;padding-inline:9px}
+  .word-card-parent {padding-inline-start:16px}
+}
+#modal.word-card-modal {width:min(624px,calc(100% - 24px));max-height:88dvh;padding:0;border:0;border-radius:20px;
+  overflow:hidden;background:var(--panel);color:var(--ink);box-shadow:0 20px 70px var(--card-shadow)}
+#modal.word-card-modal #modalContent {max-height:88dvh;overflow:auto;overscroll-behavior:contain}
+.word-card-modal::backdrop {background:var(--card-backdrop);backdrop-filter:blur(2px)}
+.word-card-modal #closeModal {position:absolute;inset:12px 12px auto auto;display:grid;place-items:center;
+  width:44px;height:44px;min-height:44px;padding:0;margin:0;
+  background:var(--panel);border:1px solid var(--line);border-radius:50%;color:var(--muted);z-index:2}
+.word-card-modal #closeModal:hover {background:var(--lav);color:var(--ink)}
+.word-card-modal #closeModal .icon,.save-word .icon {width:20px;height:20px;flex-shrink:0}
+.word-card-head {padding:28px 28px 20px;background:var(--card-tint);border-bottom:1px solid var(--line);
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:20px;align-items:center}
+.word-card-head h2 {grid-row:2;grid-column:2;min-width:0;margin:12px 0 0;
+  font-size:clamp(30px,5vw,47px);line-height:1.55;letter-spacing:0;text-wrap:balance;overflow-wrap:anywhere}
+.word-card-kind {grid-column:1;grid-row:1;font-size:13px;font-weight:500;color:var(--green);padding-right:44px}
+.word-card-meaning {grid-row:2;grid-column:1;margin:12px 0 0;font-size:clamp(20px,3vw,26px);
+  font-weight:580;line-height:1.24;letter-spacing:-.025em;overflow-wrap:anywhere}
+.word-card-lexical,.word-card-surface {grid-column:1/-1;font-size:14px;color:var(--muted);margin:8px 0 0;overflow-wrap:anywhere}
+.word-card-surface .ar {font-size:20px;color:var(--ink);padding-inline-start:4px}
+.word-card-content {padding-inline:28px}
+.word-card-content:empty {display:none}
+.word-card-section {padding-block:16px;border-bottom:1px solid var(--line)}
+.word-card-section h3 {font-size:15px;font-weight:570;margin:0 0 8px;color:var(--muted);letter-spacing:0}
+.word-card-section .word-card-line {font-size:calc(1.38rem * var(--study-scale));margin:0;line-height:1.75;text-align:start;overflow-wrap:anywhere}
+.word-card-line + .word-card-line {margin-top:8px}
+.word-card-line mark {background:var(--mint);color:var(--green);box-decoration-break:clone;border-radius:4px}
+.word-card-ru {text-align:start;font-size:14px;margin:8px 0 0;color:var(--muted);line-height:1.55}
+.word-card-facts,.word-card-section .dictionary-forms {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:0}
+.word-card-facts > div,.word-card-section .dictionary-forms > div {min-width:0;padding:8px 0;border:0}
+.word-card-facts dt,.word-card-section .dictionary-forms dt {font-size:13px;color:var(--muted)}
+.word-card-facts dd,.word-card-section .dictionary-forms dd {font:500 calc(1.32rem * var(--study-scale))/1.65 var(--face-25);margin:0;overflow-wrap:anywhere}
+.word-card-section details summary {font-size:14px;color:var(--green);cursor:pointer;padding:8px 0}
+.word-card-notes {font-size:14px;color:var(--muted);line-height:1.55;padding-block:12px}
+.word-card-notes p {margin:0}
+.word-card-actions {position:sticky;bottom:0;background:var(--panel);z-index:1;display:flex;flex-wrap:wrap;align-items:center;
+  gap:8px;padding:12px 28px;border-top:1px solid var(--line)}
+.word-card-actions .save-word {display:inline-flex;gap:8px;align-items:center;justify-content:center;min-width:146px}
+.word-card-actions .save-word[aria-pressed=true] {background:var(--positive-bg);color:var(--positive);border-color:var(--positive-line)}
+.word-card-actions .word-source-link {font-size:14px;margin-inline-start:auto;padding:12px 0}
+#wordReviewLink[hidden] {display:none}
+#wordSavedNotice:not(.sr-only) {color:var(--negative);font-size:14px;width:100%}
+.train-heading {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px}
+.train-heading .page-head {margin:0}
+.train-saved-list {display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+
+
+@media(max-width:600px) {
+  #modal.word-card-modal {max-height:90dvh;border-radius:16px}
+  #modal.word-card-modal #modalContent {max-height:90dvh}
+  .word-card-head {display:block;padding:16px}
+  .word-card-head h2 {padding-inline-start:44px;margin:0 0 4px;line-height:1.65}
+  .word-card-meaning {margin:4px 0 0}
+  .word-card-content {padding-inline:16px}
+  .word-card-actions {padding:12px 16px}
+  .word-card-actions .save-word {min-width:120px}
+  .word-card-actions .word-source-link {margin-inline-start:0}
+}
+@media (prefers-reduced-motion:no-preference) {
+  body :is(.primary,.secondary,.icon-button,.learning-tabs .pill,.header-layout nav a, .reader-unit) {
+    transition:background-color var(--motion-short) var(--motion-ease),color var(--motion-short) var(--motion-ease),
+      border-color var(--motion-short) var(--motion-ease),transform 120ms var(--motion-ease);
+  }
+  body :is(.primary,.secondary,.icon-button):active:not(:disabled) {transform:translateY(1px)}
+  .word-card-modal[open] {animation:card-in 210ms var(--motion-ease)}
+  .word-card-modal[open]::backdrop {animation:veil-in 180ms var(--motion-ease)}
+  @keyframes card-in {from {opacity:0;transform:translateY(5px)}to {opacity:1;transform:translateY(0)}}
+  @keyframes veil-in {from {opacity:0}to {opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {
+  .word-card-modal,.word-card-modal::backdrop {animation:none!important}
+}
+

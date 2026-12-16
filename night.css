@@ -1,0 +1,154 @@
+/* Indigo shadows and warm light from the cover, with quiet reading surfaces. */
+html:has(body.dark) {color-scheme:dark;--paper:#171720}
+body.dark {
+  color-scheme:dark;
+  --studio-dark:var(--paper);
+  --studio-dark-panel:#23232d;
+  --studio-dark-soft:#2d2c39;
+  --studio-dark-text:#f2ede4;
+  --studio-dark-muted:#c6c0c6;
+  --studio-dark-line:#3d3b49;
+  --studio-dark-field:#8a869a;
+  --studio-dark-accent:#edc58e;
+  --control:#ebbe81;
+  --control-hover:#ffd39c;
+  --control-ink:#291d12;
+  --button-top:#f4cd96;
+  --button-bottom:#e7b578;
+  --edge:#757389;
+  --focus:#c0c8ff;
+  --mint:#3d322c;
+  --desk-paper:color-mix(in srgb,var(--wood-pigment) 10%,var(--panel));
+  --sheet:var(--panel);
+  --paper-soft:var(--lav);
+  --paper-rule:var(--line);
+  --paper-toolbar:#2a2935;
+  --card-tint:color-mix(in srgb,var(--wood-pigment) 12%,var(--panel));
+  --card-surface:var(--lav);
+  --card-backdrop:#08080ba8;
+  --card-shadow:#0505078a;
+  --popup-shadow:#06060955;
+  --glow-warm:color-mix(in srgb,var(--wood-pigment) 26%,transparent);
+  --glow-cool:color-mix(in srgb,var(--linen-pigment) 42%,transparent);
+  --glass:color-mix(in srgb,var(--night-quiet) 94%,transparent);
+  --lift:0 3px 14px #04050717, inset 0 1px #ffffff03;
+  --rise:0 6px 24px #04050842;
+  --key-shadow:inset 0 1px 0 #fff6d359,0 2px 6px #0505062b;
+  --positive:#9cdeb9;
+  --positive-bg:#20372f;
+  --positive-line:#61a48a;
+  --negative:#ffafb2;
+  --negative-bg:#40282d;
+  --negative-line:#cc757d;
+  --night-raised:#302f3d;
+  --night-quiet:#1c1b25;
+  --night-cool:#cdcfea;
+  --chapter-cool-bg:color-mix(in srgb,var(--ink-pigment) 64%,var(--night-raised));
+  --chapter-cool-ink:var(--night-cool);
+  --chapter-warm-bg:var(--mint);
+  --chapter-warm-ink:#edc8a4;
+  --night-shadow:0 16px 42px #05060966,0 2px 6px #08080b38;
+  accent-color:var(--control);
+  scrollbar-color:var(--edge) var(--bg);
+}
+.dark ::selection {background:#665039;color:#fff4dd}
+body.dark :is(h1,h2,h3) {color:var(--ink)}
+body.dark .brand-emblem {filter:brightness(1.2) saturate(.72)}
+body.dark .topbar.site-header {border-color:var(--line);box-shadow:none}
+body.dark .site-header .icon-button:hover,
+body.dark .site-header .icon-button.active,
+body.dark #menuToggle[aria-expanded=true] {background:#ffffff0b}
+body.dark #themeToggle .icon {color:var(--green)}
+body.dark #menuShade:not([hidden]) {background:#09090b80}
+body.dark :is(.book-list,.sidebar.open,.lookup-popup,.word-tooltip) {
+  background:var(--night-raised);
+  border:1px solid var(--line);
+  box-shadow:var(--night-shadow);
+}
+body.dark .book-list a:hover,.dark .lookup-option[aria-selected=true] {background:var(--mint)}
+body.dark .book-list a[aria-current] {background:var(--mint)}
+body.dark .book-spine {box-shadow:inset 4px 0 0 #ffffff0f}
+body.dark :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea),
+body.dark .site-header .course-choice select,body.dark .course-picker summary {
+  background-color:var(--night-quiet);
+  color:var(--ink);
+  box-shadow:0 1px 2px #0001 inset;
+}
+body.dark :is(input,textarea)::placeholder {color:var(--muted);opacity:1}
+body.dark :is(.secondary,.scale-key):not(:disabled) {background-color:var(--night-raised);box-shadow:none}
+body.dark .primary:not(:disabled,[aria-pressed=true]) {border-color:#ffdaa433}
+body.dark .primary:disabled {background:var(--line);color:#afb1ba;border-color:transparent}
+body.dark .pref-row .toggle {background:#656973}
+body.dark .pref-row .toggle::before {background:#f0f0ef}
+body.dark .pref-row .toggle:checked {background:var(--control)}
+body.dark .pref-row .toggle:checked::before {background:#2b2118}
+body.dark .scale-control button:disabled {opacity:.85}
+body.dark :is(input,select,textarea):focus-visible {border-color:var(--focus)}
+body.dark .scale-control input[type=range] {--edge:var(--studio-dark-field)}
+
+/* The cover illustration takes on the evening theme. */
+body.dark .desk-intro .desk-illustration img {opacity:1;filter:brightness(.66) saturate(.86)}
+body.dark #homeLookupInput {background:var(--panel);box-shadow:var(--lift)}
+body.dark .academy-chapter {background:linear-gradient(105deg,var(--card-tint),var(--panel));border-color:var(--line)}
+body.dark .phase-link.current {background:var(--mint);border-radius:11px}
+body.dark .phase-link:not(.current) .phase-icon {color:var(--night-cool);background:var(--lav)}
+body.dark .practice-welcome img {filter:saturate(.7) brightness(.87);opacity:1}
+
+/* A quiet reading surface. Translation and speaker remain distinct from the original. */
+body.dark nav.learning-tabs {background:var(--night-quiet)}
+body.dark nav.learning-tabs .pill.active {
+  background:var(--mint);color:var(--green);box-shadow:0 1px 3px #0002;
+}
+body.dark .reader-toolbar {background:var(--paper-toolbar)}
+body.dark .reader-toolbar .secondary[aria-expanded=true] {
+  border-color:var(--green);color:var(--green);background:var(--mint);
+}
+body.dark .reading-aside .lesson-resource {
+  background:linear-gradient(130deg,#ffffff06,transparent),var(--panel);
+}
+body.dark .interactive-reader .reader-ar {color:var(--ink);font-weight:450}
+body.dark .reader-line .reader-speaker {color:var(--green)}
+body.dark .reader-line .reader-ru {
+  background:var(--paper-toolbar);
+  color:var(--ink);
+  box-shadow:inset 3px 0 var(--edge);
+  border-radius:4px 11px 11px 4px;
+  font-weight:390;
+}
+body.dark .reader-line .line-translation {color:var(--night-cool)}
+body.dark .reader-line .line-translation:is(:hover,[aria-expanded=true]) {background:var(--night-raised)}
+body.dark .reader-unit:is(:hover,.focused-word,:focus-visible),
+body.dark .word-card-line mark {color:#ffdcac;background:#59452e;box-shadow:0 0 0 2px #59452e}
+body.dark #modal {background:var(--panel);color:var(--ink);box-shadow:var(--night-shadow);border:1px solid var(--line)}
+body.dark #modal::backdrop {background:var(--card-backdrop)}
+body.dark .word-card-modal #closeModal {background:var(--night-raised);color:var(--ink)}
+body.dark .word-card-head .word-card-meaning {color:var(--ink)}
+body.dark #wordTable .word-open,body.dark .lesson-vocab-table .word-open {color:var(--green)}
+body.dark #wordTable .word-mini {color:var(--muted)}
+body.dark :is(.study-dictionary,.lesson-vocab-table,.native-table) th {background:var(--paper-toolbar);color:var(--muted)}
+
+/* Retain text and check/cross marks alongside the two feedback colours. */
+body.dark .answer-grid .answer-option:enabled:not(.selected,.option-correct,.option-wrong) {background:var(--paper-toolbar);border-color:var(--edge)}
+body.dark .answer-grid .answer-option:not(.selected) .option-mark {background:#ffffff0a}
+body.dark .question-context {color:var(--ink);background:var(--paper-toolbar)}
+body.dark .step-number:not([aria-current]):not(.missed,.done) {color:var(--muted)}
+body.dark .practice-position,body.dark .answer-explain {color:var(--muted)}
+body.dark .question-actions.checked .primary:not(:disabled) {
+  background:#e6d8c6;color:var(--night-quiet);border-color:transparent;box-shadow:0 1px 3px #0002;
+}
+body.dark #toast {background:var(--night-raised);color:var(--ink);box-shadow:var(--night-shadow);border:1px solid var(--edge)}
+@media (hover:hover) {
+  body.dark .primary:hover:not(:disabled,[aria-pressed=true]) {box-shadow:0 4px 12px #08080a52,inset 0 1px 1px #fff3;filter:brightness(1.05)}
+  body.dark :is(.secondary,.scale-key):hover:not(:disabled),
+  body.dark .answer-grid .answer-option:enabled:not(.selected,.option-correct,.option-wrong):hover {background:var(--night-raised);color:var(--green);border-color:var(--green)}
+  body.dark .chapter-road:is(.chapter-index,.chapter-shelf) .chapter-road-link:hover {background:var(--lav);border-color:var(--green)}
+  body.dark .course-picker summary:hover {border-color:var(--green)}
+  body.dark .phase-link:not(.current):hover {background:#ffffff08;border-radius:10px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  body.theme-changing:not(.no-motion),
+  body.theme-changing:not(.no-motion) :is(.site-header,.panel,.reader-toolbar,.reading-pane,.chapter-road-link,.lesson-group,.learning-tabs,.desk-intro,.exercise-stage) {
+    transition:background-color .17s ease-out,color .15s ease-out,border-color .17s ease-out;
+  }
+}
+

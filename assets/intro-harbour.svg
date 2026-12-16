@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="620" height="240" viewBox="0 0 620 240" fill="none">
+ <defs>
+   <linearGradient id="hill"><stop stop-color="#454f7d"/><stop offset="1" stop-color="#8d8ca6" stop-opacity=".16"/></linearGradient>
+   <linearGradient id="wall" x1=".12" x2="1" y2=".38"><stop stop-color="#4f5c88"/><stop offset=".8" stop-color="#7d7797"/><stop offset="1" stop-color="#cf9f8b"/></linearGradient>
+   <linearGradient id="dome"><stop stop-color="#263b69"/><stop offset=".74" stop-color="#4d6395"/><stop offset="1" stop-color="#e4b088"/></linearGradient>
+   <pattern id="lights" width="13" height="23" patternUnits="userSpaceOnUse"><path d="M4 17V8Q4 5 6.5 4Q9 5 9 8V17Z" fill="#f3bf80"/></pattern>
+   <g id="b">
+     <path d="M0 0H43V51H0Z" fill="#535f85"/><path d="M35 0H43V51H35Z" fill="#a98383"/>
+     <path d="M-2 0H46V4H-2Z" fill="#3c507c"/>
+     <path d="M7 8v9M17 8v9M27 8v9M7 26v9M17 26v9M27 26v9" stroke="#293e67" stroke-width="4"/>
+     <path d="M17 8v9M7 26v9" stroke="#ffcd88" stroke-width="3"/>
+   </g>
+   <g id="tower">
+     <path d="M-10 168V84L-7 73V43L-5 38V21H5V38L7 43V73L10 84V168Z" fill="url(#wall)"/>
+     <path d="M-8 22Q-7 15 0 8Q7 15 8 22H-8Z" fill="url(#dome)"/>
+     <path d="M0 0V10" stroke="#88634c" stroke-width="1.6"/><circle cy="6" r="2.8" fill="#b38568"/>
+     <path d="M-10 38H10L6 45H-6ZM-15 72H15L9 83H-9Z" fill="#314873"/>
+     <path d="M-15 72H15M-10 38H10M-8 22H8" stroke="#ffc988" stroke-width="1.8"/>
+     <path d="M-3 72V53Q-3 50 0 48Q3 50 3 53V72ZM-2 37V25H2V37" fill="#ffd28d"/>
+     <path d="M0 48V72M0 24V38" stroke="#766781"/>
+     <path d="M-4 92V112M3 92V112M-4 125V140M3 125V140" stroke="#354d73" stroke-width="3.6"/>
+   </g>
+   <g id="cupola">
+     <path d="M0 0V-14" stroke="#83685f" stroke-width="1.7"/><circle cy="-7" r="3" fill="#c78e5c"/>
+     <path d="M-47 57Q-57 32-27 21Q-7 12 0 0Q7 12 27 21Q57 32 47 57Z" fill="url(#dome)"/>
+     <path d="M-34 57Q-44 32-20 21L0 0L20 21Q44 32 34 57M-15 57Q-22 31 0 0Q22 31 15 57M0 0V57" stroke="#92a5c9" stroke-width="1.2" opacity=".77"/>
+     <path d="M-50 55H50V69H-50Z" fill="#354a75"/><path d="M-50 55H50M-50 68H50" stroke="#efb579" stroke-width="2"/>
+     <path d="M-42 70H42V113H-42Z" fill="url(#wall)"/><path d="M-40 70H39V96H-40Z" fill="url(#lights)"/>
+   </g>
+ </defs>
+ <path d="M0 116Q65 86 137 129C254 190 259 123 362 170Q442 205 499 197Q542 196 620 235H0Z" fill="url(#hill)" opacity=".55"/>
+ <path d="M0 107Q68 120 125 148C258 122 345 206 410 191Q470 180 552 235H0Z" fill="url(#hill)" opacity=".92"/>
+ <path d="M0 141H124V107H141V158H181V137H212V165H270V156H305V180H324V171H346V190H372V175H384V183H409V198H427V192H445V204H460V219H481V236H0Z" fill="#627296"/>
+ <use xlink:href="#tower" transform="translate(82 34) scale(.93)"/>
+ <use xlink:href="#tower" transform="translate(314 53) scale(.98)"/>
+ <use xlink:href="#cupola" transform="translate(351 122) scale(.7)"/>
+ <use xlink:href="#cupola" transform="translate(226 62) scale(1.1)"/>
+ <use xlink:href="#cupola" transform="translate(132 103) scale(.72)"/>
+ <use xlink:href="#tower" transform="translate(161 8) scale(1.11)"/>
+ <path d="M0 140H62V180H113V151H146V179H181V157H242V174H295V183H341V194H403V226H0Z" fill="#40537a"/>
+ <use xlink:href="#b" x="290" y="160"/>
+ <use xlink:href="#b" x="255" y="170"/>
+ <use xlink:href="#b" x="203" y="173"/>
+ <use xlink:href="#b" x="333" y="192"/>
+ <use xlink:href="#b" x="364" y="200"/>
+ <use xlink:href="#b" x="421" y="211"/>
+ <use xlink:href="#b" x="148" y="177"/>
+ <use xlink:href="#b" x="99" y="174"/>
+ <use xlink:href="#b" x="45" y="152"/>
+ <path d="M0 160H36V186H80V171H98V196H144V205H178V187H205V196H239V215H291V198H317V192H328V216H367V220H420L505 236H0Z" fill="#2f446f"/>
+ <path d="M15 175v12M25 175v12M61 194v8M72 194v8M113 205v6M158 212v8M189 197v8M220 206v7M306 209v8M315 209v8M387 227v6" stroke="#ffd393" stroke-width="4" stroke-linecap="round"/>
+ <path d="M0 208Q55 212 101 216L171 219 218 228 319 221 358 227 432 231 506 236H0Z" fill="#1e345e"/>
+ <path d="M0 237H502" stroke="#5675a4" stroke-width="4"/>
+</svg>

@@ -1,0 +1,252 @@
+/* Every selector and keyframe here is private to the optional introduction. */
+#readingIntro {
+  --intro-ready:1;
+  --sky:var(--paper);
+  --sky-mid:var(--paper-toolbar);
+  --sky-low:#efddc4;
+  --ink-intro:#192943;
+  --sub-intro:#384965;
+  --byline:#59657a;
+  --gilding:#945820;
+  --trim:#bf9055;
+  --stroke:#fff1cf;
+  --tide:#a7bfd9;
+  --deep:#587cae;
+  --swell:#516fa3;
+  --near:#344f85;
+  --haze:#fff4d8;
+  --horizon:20%;
+  --pearl:clamp(54px,min(7.6vw,11vh),132px);
+  position:fixed;
+  box-sizing:border-box;
+  inset:0;
+  margin:0;
+  border:0;
+  border-radius:0;
+  padding:0;
+  width:100vw;
+  height:100%;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  color:var(--ink-intro);
+  background:radial-gradient(ellipse 42% 26% at 50% 80%,var(--haze),transparent 90%),
+    linear-gradient(var(--sky),var(--sky-mid) 55%,var(--sky-low) 81%,var(--tide));
+  box-shadow:none;
+  overflow:auto;
+  overscroll-behavior:contain;
+  text-align:center;
+  font-family:var(--studio-face);
+  animation:none;
+}
+#readingIntro::backdrop {background:transparent;backdrop-filter:none}
+#readingIntro:focus {outline:none}
+/* Keep the underlying book aligned while the illustration fills the viewport. */
+html:has(#readingIntro[open]) {overflow:hidden;scrollbar-gutter:auto}
+body:has(#readingIntro[open]) {overflow:hidden;scrollbar-gutter:stable}
+body.dark #readingIntro {
+  --sky-low:#735c66;
+  --ink-intro:#f6efe0;
+  --sub-intro:#e0e0e5;
+  --byline:#c3c4d2;
+  --gilding:#f4ce90;
+  --trim:#d3a469;
+  --stroke:#efc187;
+  --tide:#455579;
+  --deep:#192540;
+  --swell:#2a3756;
+  --near:#171e32;
+  --haze:#ca926596;
+}
+.opening-stage {isolation:isolate;position:relative;display:grid;grid-template-rows:auto 1fr;height:100%;min-height:320px}
+.opening-bar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:max(18px,env(safe-area-inset-top)) clamp(20px,5vw,86px) 0;
+  position:relative;
+  z-index:1;
+}
+.opening-actions,.opening-brand,#readingIntro button {display:inline-flex;align-items:center;gap:10px}
+.opening-brand {font-size:17px;font-weight:650;letter-spacing:-.04em}
+.opening-brand img {width:40px;height:40px}
+.dark .opening-brand img {filter:brightness(1.2) saturate(.72)}
+.opening-actions {gap:16px;flex-direction:row-reverse}
+#readingIntro button {
+  justify-content:center;
+  background:none;
+  color:var(--sub-intro);
+  box-shadow:none;
+  border:0;
+  min-height:44px;
+  padding:0 6px;
+  font:500 14px/1.3 var(--studio-face);
+  border-radius:10px;
+  cursor:pointer;
+}
+#readingIntro button:hover {color:var(--gilding)}
+#readingIntro button:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+#readingIntro .opening-pause {width:44px;padding:0;border-radius:50%}
+.opening-actions svg {fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.opening-pause svg {width:38px;height:38px}
+.opening-clock {stroke:var(--trim);stroke-dasharray:100}
+.opening-skip svg {width:20px;height:20px}
+.opening-hold {stroke-width:2.5}
+.opening-play {fill:currentColor}
+#readingIntro:not(.paused) .opening-play,#readingIntro.paused .opening-hold {display:none}
+
+/* A single line of verse on a wide screen. Arabic joins and vowels remain intact. */
+.opening-verse {
+  min-width:0;
+  margin:0;
+  padding:10px 24px min(28vh,28dvh);
+  place-self:center;
+  max-width:1100px;
+}
+#readingIntro :where(p,blockquote,figcaption) {margin:0;border:none;padding:0;letter-spacing:normal}
+#readingIntro .opening-title {
+  color:var(--gilding);
+  font-size:clamp(12px,1.14vw,17px);
+  line-height:1.5;
+  font-weight:520;
+  letter-spacing:.03em;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:17px;
+}
+.opening-title::before,.opening-title::after {content:"";width:clamp(34px,6vw,80px);height:1px;background:linear-gradient(to right,transparent,var(--trim))}
+.opening-title::after {transform:scaleX(-1)}
+#readingIntro .opening-ar {
+  font:550 clamp(46px,min(6.6vw,10.5vh),106px)/1.68 Naskh,"Traditional Arabic",serif;
+  padding:.22em 0 .1em;
+  text-align:center;
+  color:var(--ink-intro);
+  text-wrap:balance;
+}
+.opening-ar span {display:inline-block;white-space:nowrap}
+.opening-ar em {color:var(--gilding);font-style:normal}
+#readingIntro .opening-ru {
+  color:var(--sub-intro);font-size:clamp(19px,1.84vw,30px);line-height:1.49;
+  font-weight:410;letter-spacing:-.021em;text-wrap:balance;
+}
+#readingIntro figcaption {
+  font-size:clamp(15px,1.14vw,18px);font-weight:470;color:var(--byline);
+  padding-top:clamp(13px,2.4vh,30px);line-height:1.45;
+}
+
+.opening-sea {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.opening-sea > * {display:block;position:absolute;max-width:none;max-height:none}
+.opening-pearl {
+  width:var(--pearl);aspect-ratio:1;left:calc(50% - var(--pearl)/2);bottom:calc(var(--horizon) - 6px);
+  border-radius:50%;
+  background:radial-gradient(ellipse at 34% 26%,#fff 4%,#fff7dd 23%,#f6d29f 54%,#edbb8d 72%,#cb9767 92%); 
+  box-shadow:inset 4px 2px 6px #fff9dccc, inset -4px -6px 12px #fbdea5,
+    0 0 30px 6px #ffe4a76b,0 0 85px 27px #fbc78645;
+}
+.opening-pearl::before,.opening-pearl::after {
+  content:"";position:absolute;inset:-18%;border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--trim) 48%,transparent);
+}
+.opening-pearl::after {inset:-38%;opacity:.48}
+.dark .opening-pearl {box-shadow:inset 2px 0 8px #fff3cd,0 0 24px 2px #ffc78563,0 0 76px 25px #ffc88436}
+.dark .opening-pearl::before,.dark .opening-pearl::after {border-color:#ffe3a94a}
+.opening-harbour {width:min(41vw,73vh);height:auto;bottom:calc(var(--horizon) - 4px);left:0}
+.dark .opening-harbour {filter:brightness(.7) saturate(.8)}
+.opening-water {
+  inset:auto 0 0;
+  height:var(--horizon);
+  background:radial-gradient(ellipse 40% 77% at 50% 0%,#ffe4b2aa,transparent),
+    linear-gradient(170deg,var(--tide),var(--deep) 91%);
+  box-shadow:inset 0 2px #f8ce8859;
+}
+.opening-ripples {
+  bottom:calc(var(--horizon) * .32);left:34%;width:32%;height:calc(var(--horizon) * .68);
+  stroke:#fff0c7;stroke-width:2;stroke-linecap:round;
+  mask-image:linear-gradient(#000,transparent 93%);
+}
+.opening-sail {bottom:calc(var(--horizon) * .83);width:min(14vw,23vh);height:auto;right:13%}
+.dark .opening-sail {filter:brightness(.83) saturate(.94)}
+.opening-wave {height:var(--horizon);width:116%;bottom:-1px;left:-8%;stroke:var(--stroke);stroke-width:1.4}
+.opening-wave.far {fill:var(--swell);opacity:.69}
+.opening-wave.near {fill:var(--near);opacity:.93}
+.opening-wave path:nth-child(2) {opacity:.46;stroke-width:.7}
+.opening-preview {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-8px 0 -4px 32px;color:var(--muted);font-size:14px;line-height:1.45}
+.opening-preview .text-link {font-size:14px;min-height:42px}
+.opening-choice .pref-row .toggle {flex:none}
+
+@media (max-width:680px) {
+  #readingIntro {--pearl:clamp(46px,13vw,68px);--horizon:18%}
+  .opening-brand span {display:none}
+  .opening-actions {gap:10px}
+  .opening-bar {padding-inline:16px;padding-top:max(12px,env(safe-area-inset-top))}
+  .opening-brand img {width:36px;height:36px}
+  .opening-verse {padding-inline:14px;padding-bottom:24dvh}
+  #readingIntro .opening-ar {font-size:clamp(36px,min(11.9vw,7.8vh),59px);line-height:1.55;padding-block:.53em .33em}
+  .opening-ar span {display:block}
+  #readingIntro .opening-title {font-size:13px;gap:10px}
+  #readingIntro .opening-ru {font-size:clamp(17px,4.8vw,22px);max-width:23em;text-wrap:balance}
+  #readingIntro figcaption {font-size:14px}
+  .opening-sail {right:3%;width:27vw}
+  .opening-harbour {width:68vw;left:-29%}
+  .opening-ripples {width:52%;left:24%}
+  .opening-preview {margin-left:0;font-size:13px}
+}
+@media (max-height:620px) {
+  #readingIntro {--pearl:clamp(32px,8vh,50px);--horizon:15%}
+  .opening-bar {padding-top:6px}
+  .opening-verse {padding-block:3px 21dvh}
+  #readingIntro .opening-title,#readingIntro figcaption {font-size:13px}
+  #readingIntro figcaption {padding-top:8px}
+  #readingIntro .opening-ar {font-size:min(10.3vw,7.6vh);line-height:1.48;padding-block:.25em .17em}
+  #readingIntro .opening-ru {font-size:17px}
+  .opening-harbour {width:min(43vw,62vh);left:0}
+  .opening-sail {width:min(21vw,21vh);right:6%}
+}
+@media (max-height:470px) {
+  #readingIntro {--horizon:12%;--pearl:25px}
+  .opening-verse {padding-block:0 18dvh}
+  #readingIntro .opening-ar {font-size:min(6.5vw,8.5vh);line-height:1.5;padding-block:.2em .12em}
+  .opening-ar span {display:inline-block}
+  #readingIntro .opening-ru {font-size:15px}
+  .opening-harbour {width:min(35vw,57vh)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #readingIntro.running {animation:opening-exit var(--intro-time) both}
+  #readingIntro.running :is(.opening-bar,.opening-verse) {animation:opening-close var(--intro-time) both}
+  #readingIntro.running .opening-clock {animation:opening-time var(--intro-time) linear both}
+  #readingIntro.running .opening-title {animation:opening-rise .55s .04s both}
+  #readingIntro.running .opening-ar span {animation:opening-ink .72s .1s both}
+  #readingIntro.running .opening-ar span+span {animation-delay:.26s}
+  #readingIntro.running .opening-ru {animation:opening-rise .55s .48s both}
+  #readingIntro.running figcaption {animation:opening-rise .5s .66s both}
+  #readingIntro.running .opening-sea {animation:opening-shore 1.05s both}
+  #readingIntro.running .opening-pearl {animation:opening-pearl 1.4s both}
+  #readingIntro.running .opening-sail {animation:opening-float var(--intro-time) ease-in-out both;transform-origin:50% 94%}
+  #readingIntro.running .opening-ripples {animation:opening-gleam 1.58s infinite alternate}
+  #readingIntro.running .opening-wave {animation:opening-tide 3.8s ease-in-out infinite alternate}
+  #readingIntro.running .opening-wave.near {animation-direction:alternate-reverse;animation-duration:3.3s}
+  #readingIntro.paused,#readingIntro.paused :is(.opening-clock,.opening-sail,.opening-wave,.opening-ripples) {animation-play-state:paused}
+  #readingIntro.paused :is(.opening-bar,.opening-verse) {animation-play-state:paused;opacity:1!important}
+  /* Let the words leave first so that the two headings never overlap. */
+  @keyframes opening-close {
+    0%,80% {opacity:1}
+    87%,100% {opacity:0}
+  }
+  @keyframes opening-exit {
+    0%,87% {opacity:1}
+    100% {opacity:0}
+  }
+  @keyframes opening-rise {from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+  @keyframes opening-ink {from{opacity:0;transform:translate(12px,6px)}to{opacity:1;transform:none}}
+  @keyframes opening-shore {from{opacity:.15;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes opening-time {from{stroke-dashoffset:0}to{stroke-dashoffset:100}}
+  @keyframes opening-pearl {from{transform:translateY(104%)}to{transform:none}}
+  @keyframes opening-float {0%{transform:translate(7%,1%) rotate(1deg)}48%{transform:translateY(-2%) rotate(-1.5deg)}100%{transform:translate(-9%,1%) rotate(1deg)}}
+  @keyframes opening-tide {from{transform:translateX(-5%)}to{transform:translateX(5%)}}
+  @keyframes opening-gleam {from{transform:scaleX(.82);opacity:.55}to{transform:scaleX(1.04);opacity:.98}}
+}
+@media (forced-colors:active) {
+  #readingIntro .opening-sea {display:none}
+  #readingIntro button {border:1px solid ButtonText}
+}

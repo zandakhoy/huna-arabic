@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e8">
+  <meta name="description" content="Huna Arabic — тексты, словарь и задания по учебникам арабского языка.">
+  <title>Учебники · Huna Arabic</title>
+  <link rel="icon" href="assets/folio.svg" type="image/svg+xml">
+  <link rel="preload" href="intro.js" as="script">
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="practice.css">
+  <link rel="stylesheet" href="platform.css">
+  <link rel="stylesheet" href="interface.css">
+  <link rel="stylesheet" href="reader-cards.css">
+  <link rel="stylesheet" href="edition.css">
+  <link rel="stylesheet" href="night.css">
+  <link rel="stylesheet" href="intro.css">
+  <link rel="stylesheet" href="daylight.css">
+</head>
+<body>
+  <script src="theme.js"></script>
+  <script src="intro.js"></script>
+  <a class="skip" href="#content">К содержимому</a>
+  <header class="topbar site-header">
+    <div class="header-layout">
+      <a class="brand" aria-label="Huna Arabic — главная" href="#home"><img class="brand-emblem" width="44" height="44" alt="" src="assets/folio.svg"><span>Huna Arabic</span></a>
+      <aside class="sidebar" id="sidebar"><div class="menu-title">Разделы курса</div><nav id="navigation" aria-label="Главное меню"></nav></aside>
+      <div class="header-actions"><label class="course-choice"><span class="sr-only">Учебник</span><select id="courseSelect" aria-label="Выбрать учебник"></select></label>
+        <a class="icon-button" id="settingsLink" href="#settings" aria-label="Настройки" title="Настройки"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z"/></svg></a>
+        <button class="icon-button" id="themeToggle" aria-label="Сменить тему" title="Сменить тему"></button>
+        <button class="icon-button menu-button" id="menuToggle" aria-label="Меню" aria-controls="sidebar" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div id="menuShade" aria-hidden="true" hidden></div>
+  <div class="layout">
+    <main id="content" tabindex="-1" aria-busy="true"><p role="status">Открываем учебник…</p></main>
+    <noscript>Для чтения, поиска и упражнений включи JavaScript в браузере.</noscript>
+    
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="answerNotice" class="sr-only" role="status" aria-atomic="true"></div>
+  <aside class="word-tooltip" id="readerTooltip" role="tooltip" hidden></aside>
+  <dialog id="modal" aria-labelledby="modalTitle"><div id="modalContent"></div><button type="button" id="closeModal" class="secondary modal-close" aria-label="Закрыть">Закрыть</button></dialog>
+  <script defer src="boot.js"></script>
+</body>
+</html>
