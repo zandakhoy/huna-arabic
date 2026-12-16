@@ -7,7 +7,7 @@
 .vocabulary-chapter .row{margin-top:16px}
 body .reader-unit{scroll-margin-block:calc(var(--header-height,80px) + 32px) 28px}
 @media(prefers-reduced-motion:no-preference){
-  body:not(.no-motion):has(main[data-view="home"])::before{
+  body.dark:not(.no-motion):has(main[data-view="home"])::before{
     content:"";position:absolute;inset:0 0 auto;height:min(630px,70vh);z-index:-1;pointer-events:none;
     background:radial-gradient(ellipse at 50% 0,var(--glow-warm),transparent 65%);
     animation:morning 13s ease-in-out infinite alternate;
@@ -20,7 +20,7 @@ body .reader-unit{scroll-margin-block:calc(var(--header-height,80px) + 32px) 28p
   --wood-pigment:#c39b78;
   --linen-pigment:#676675;
   --ink-pigment:#252347;
-  --paper:#f6f1e8;
+  --paper:#ffffff;
   background-color:var(--paper);
 }
 body {
@@ -35,13 +35,13 @@ body {
 }
 body:not(.dark) {
   --bg:var(--paper);
-  --panel:#fffcf7;
-  --sheet:#fffdf8;
-  --paper-soft:#f1ebe2;
-  --paper-toolbar:#f7f1e7;
+  --panel:#ffffff;
+  --sheet:#ffffff;
+  --paper-soft:#f4f6fa;
+  --paper-toolbar:#f7f8fb;
   --paper-rule:var(--line);
-  --desk-paper:color-mix(in srgb,var(--paper-pigment) 54%,var(--panel));
-  --ink:#25243a;--muted:#58535f;--line:#ded5c7;--edge:#9a8d7f;
+  --desk-paper:#f8f9fc;
+  --ink:#25243a;--muted:#58535f;--line:#dce1ea;--edge:#8997ad;
   --green:#384fa7;--mint:color-mix(in srgb,var(--green) 10%,var(--panel));
   --lav:var(--paper-soft);--studio-accent:var(--green);
   --chapter-warm-ink:#775333;
@@ -57,12 +57,12 @@ body:not(.dark) {
   --positive:#125b40;--positive-bg:#e6f6ed;--positive-line:#328255;
   --negative:#a31e37;--negative-bg:#fff0f2;--negative-line:#c54257;
 }
-body:has(main:is([data-view="home"],[data-view="course"])) {
+body.dark:has(main:is([data-view="home"],[data-view="course"])) {
   background:radial-gradient(ellipse 69% 535px at 8% 0,var(--glow-warm),transparent),
     radial-gradient(ellipse 75% 570px at 96% 0,var(--glow-cool),transparent),var(--paper);
 }
 @media (min-width: 760px) {
-  body:has(main:is([data-view=home],[data-view=chapter]))::after {
+  body.dark:has(main:is([data-view=home],[data-view=chapter]))::after {
     content:"";position:fixed;inset:auto 0 0 auto;z-index:-1;pointer-events:none;
     width:min(38vw,510px);height:min(31vh,290px);
     background:url("assets/terrace.svg") right bottom / cover no-repeat;
@@ -71,7 +71,7 @@ body:has(main:is([data-view="home"],[data-view="course"])) {
   body.dark:has(main:is([data-view=home],[data-view=chapter]))::after {opacity:.13;filter:brightness(.7) saturate(.75)}
 }
 @media (max-width: 759px) {
-  body:has(main:is([data-view=home],[data-view=chapter]))::after {
+  body.dark:has(main:is([data-view=home],[data-view=chapter]))::after {
     content:"";position:absolute;inset:auto 0 0 auto;z-index:-1;pointer-events:none;
     width:min(80vw,390px);height:180px;
     background:url("assets/terrace.svg") right bottom / cover no-repeat;
@@ -271,4 +271,21 @@ body .desk-action .primary.lesson-cta:active {filter:none;box-shadow:var(--key-s
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  #content.route-snapshot {view-transition-name:study-content}
+  ::view-transition {pointer-events:none}
+  ::view-transition-group(root) {animation-duration:0s}
+  ::view-transition-old(root) {display:none}
+  ::view-transition-new(root) {animation:none}
+  ::view-transition-group(study-content) {animation-duration:260ms}
+  ::view-transition-old(study-content) {animation:study-out 160ms ease-out both}
+  ::view-transition-new(study-content) {animation:study-in 260ms var(--curve) both}
+  @keyframes study-out {
+    to {opacity:0;transform:translateY(-5px)}
+  }
+  @keyframes study-in {
+    from {opacity:0;transform:translateY(12px)}
+  }
 }

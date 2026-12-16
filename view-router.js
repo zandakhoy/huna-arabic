@@ -11,6 +11,7 @@ window.createPageRouter = function ({
   warning,
   markArabic,
   animate,
+  transition,
   aliases = {},
 }) {
   const registry = new Map(Object.entries(pages));
@@ -89,7 +90,10 @@ window.createPageRouter = function ({
   }
 
   function start() {
-    window.addEventListener('hashchange', navigate);
+    window.addEventListener('hashchange', event => {
+      if (transition) transition(() => navigate(event), current?.route);
+      else navigate(event);
+    });
     navigate();
   }
   return { start, go, refresh };

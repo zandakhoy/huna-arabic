@@ -259,6 +259,7 @@
     warning,
     markArabic,
     animate: animatePage,
+    transition: transitionStudyPage,
     aliases: { course: '#home?chapters=1', book: '#home?chapters=1', progress: '#home?chapters=1' },
     pages: { ...lessons, ...assessment.pages, words: vocabulary.dictionary, settings: settings.page },
     fallback: { title: 'Страница не найдена', view: notFound },
@@ -419,24 +420,66 @@
       toast('Прогресс изменился в другой вкладке. Обнови эту вкладку перед продолжением.');
   });
 
-  let pageAnimation;
+  let pageMotions = [];
+  let pageSwap;
+  const studyRoute = /^(home|chapter|lesson)$/;
+  function transitionStudyPage(render, previousRoute) {
+    const url = location.href;
+    pageSwap?.skipTransition();
+    const next = (location.hash.slice(1).split(/[/?]/,1)[0] || 'home');
+    if (!document.startViewTransition || document.hidden || !studyRoute.test(next) ||
+        !studyRoute.test(previousRoute?.name) || previousRoute.name === next ||
+        E.state.prefs.motion === false || reducedMotion.matches) {
+      render();
+      return;
+    }
+
+    stopPageMotion();
+    main.classList.add('route-snapshot');
+    const swap = document.startViewTransition(() => {
+      if (location.href === url) render();
+    });
+    pageSwap = swap;
+    swap.ready.catch(() => {});
+    function finish() {
+      if (pageSwap !== swap) return;
+      pageSwap = undefined;
+      main.classList.remove('route-snapshot');
+    }
+    swap.finished.then(finish, finish);
+  }
+  function stopPageMotion() {
+    pageMotions.forEach(animation => animation.cancel());
+    pageMotions = [];
+  }
   function animatePage(selector) {
-    pageAnimation?.cancel();
-    if (E.state.prefs.motion === false || reducedMotion.matches) return;
+    stopPageMotion();
+    if (pageSwap || E.state.prefs.motion === false || reducedMotion.matches) return;
     const panel = selector && main.querySelector(selector);
     const view = panel || main;
     if (!view.animate) return;
 
-    pageAnimation = view.animate(
+    const easing = 'cubic-bezier(.22,.66,.29,1)';
+    pageMotions.push(view.animate(
       [
-        { opacity: panel ? 0.76 : 0.64, transform: panel ? 'translateY(3px)' : 'translateY(5px)' },
+        { opacity: panel ? 0.8 : 0.55, transform: panel ? 'translateY(4px)' : 'translateY(9px)' },
         { opacity: 1, transform: 'none' },
       ],
-      { duration: panel ? 160 : 225, easing: 'cubic-bezier(.22,.66,.29,1)' }
-    );
+      { duration: panel ? 170 : 260, easing }
+    ));
+    const art = main.querySelector('.desk-illustration img');
+    if (art && !location.hash.includes('chapters=1')) {
+      pageMotions.push(art.animate(
+        [{ clipPath:'inset(0 0 0 5%)', transform:'scale(1.04)' }, { clipPath:'inset(0)', transform:'scale(1)' }],
+        {duration:420,easing}
+      ));
+    }
   }
   reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) pageAnimation?.cancel();
+    if (reducedMotion.matches) {
+      pageSwap?.skipTransition();
+      stopPageMotion();
+    }
   });
 
   new ResizeObserver((entries) =>
